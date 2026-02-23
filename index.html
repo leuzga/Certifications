@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenin Uzcátegui — 認定証</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6B1A2A;
+    --burgundy-light: #8B2235;
+    --burgundy-deep: #4A0E1A;
+    --burgundy-muted: #9B4455;
+    --gold: #C9A84C;
+    --gold-light: #E8C878;
+    --white: #FDFAF6;
+    --paper: #F9F4EC;
+    --ink: #2A0A10;
+    --gray: #8A7070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--white);
+    color: var(--ink);
+    font-family: 'EB Garamond', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── KANJI RAIN BACKGROUND ── */
+  .kanji-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .kanji-col {
+    position: absolute;
+    top: -100%;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    color: var(--burgundy);
+    opacity: 0.04;
+    writing-mode: vertical-rl;
+    line-height: 1.8;
+    animation: kanjiFall linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes kanjiFall {
+    0%   { transform: translateY(-100px); opacity: 0; }
+    5%   { opacity: 0.04; }
+    95%  { opacity: 0.04; }
+    100% { transform: translateY(110vh); opacity: 0; }
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(107,26,42,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    z-index: -1;
+  }
+
+  /* Seal / mon decorativo */
+  .hero-seal {
+    width: 120px; height: 120px;
+    border: 3px solid var(--burgundy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    position: relative;
+    animation: sealPulse 4s ease-in-out infinite;
+  }
+  .hero-seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+  }
+  .hero-seal-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.8rem;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+  @keyframes sealPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(107,26,42,0.15); }
+    50%       { box-shadow: 0 0 0 20px rgba(107,26,42,0); }
+  }
+
+  .hero-subtitle-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.85rem;
+    color: var(--burgundy-muted);
+    letter-spacing: 0.4em;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    color: var(--burgundy-deep);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+  }
+
+  .hero-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--burgundy-muted);
+    letter-spacing: 0.2em;
+    font-style: italic;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+  .hero-divider-line {
+    width: 120px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--burgundy));
+  }
+  .hero-divider-line:last-child {
+    background: linear-gradient(to left, transparent, var(--burgundy));
+  }
+  .hero-divider-center {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 50px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--burgundy);
+    display: block;
+  }
+  .hero-stat-label {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .scroll-hint-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.6rem;
+    color: var(--burgundy-muted);
+    letter-spacing: 0.3em;
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--burgundy), transparent);
+    animation: scrollLineAnim 2s ease-in-out infinite;
+  }
+  @keyframes scrollLineAnim {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50%       { transform: scaleY(0.5); opacity: 0.4; }
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    position: relative;
+    z-index: 10;
+    padding: 0 clamp(20px, 5vw, 80px) 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 60px;
+    padding-top: 40px;
+  }
+  .section-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 5rem;
+    color: var(--burgundy);
+    opacity: 0.12;
+    line-height: 1;
+    min-width: 80px;
+  }
+  .section-info { flex: 1; }
+  .section-label {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--burgundy-deep);
+    letter-spacing: 0.05em;
+  }
+  .section-count {
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    color: var(--burgundy-muted);
+    font-style: italic;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 50px;
+    padding-left: 4px;
+  }
+  .filter-btn {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--burgundy-muted);
+    background: transparent;
+    border: 1px solid rgba(107,26,42,0.2);
+    padding: 6px 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 0;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--burgundy);
+    color: var(--white);
+    border-color: var(--burgundy);
+  }
+
+  /* ── GRID ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 28px;
+  }
+
+  /* ── CARD ── */
+  .cert-card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid rgba(107,26,42,0.12);
+    padding: 32px 28px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+    animation: cardReveal 0.6s ease backwards;
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cert-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--burgundy);
+    transition: height 0.4s ease;
+  }
+  .cert-card::after {
+    content: attr(data-kanji);
+    position: absolute;
+    top: -10px; right: 10px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 4.5rem;
+    color: var(--burgundy);
+    opacity: 0.05;
+    line-height: 1;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(107,26,42,0.12), 0 4px 12px rgba(107,26,42,0.06);
+    border-color: rgba(107,26,42,0.3);
+  }
+  .cert-card:hover::before { height: 100%; }
+  .cert-card:hover::after  { opacity: 0.1; transform: rotate(5deg) scale(1.1); }
+
+  .cert-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    color: var(--white);
+    background: var(--burgundy);
+    padding: 4px 12px;
+    margin-bottom: 18px;
+  }
+
+  .cert-platform-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cert-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--burgundy-deep);
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  .cert-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .cert-date {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+  .cert-id {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.7rem;
+    color: var(--burgundy-muted);
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 160px;
+  }
+
+  .cert-divider {
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, var(--burgundy), transparent);
+    margin-bottom: 20px;
+  }
+
+  .cert-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--burgundy);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+    padding-bottom: 2px;
+  }
+  .cert-link:hover {
+    color: var(--burgundy-deep);
+    border-bottom-color: var(--burgundy);
+    gap: 14px;
+  }
+  .cert-link-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+  }
+  .cert-link:hover .cert-link-arrow { transform: translateX(4px); }
+
+  .cert-no-link {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    font-style: italic;
+  }
+
+  /* ── HORIZONTAL RULE BETWEEN SECTIONS ── */
+  .section-sep {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 80px 0 0;
+  }
+  .section-sep-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(107,26,42,0.2), transparent);
+  }
+  .section-sep-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    color: var(--burgundy);
+    opacity: 0.3;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 40px 80px;
+    border-top: 1px solid rgba(107,26,42,0.1);
+  }
+  .footer-seal {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem;
+    color: var(--burgundy);
+    opacity: 0.3;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .footer-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  .footer-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.65rem;
+    color: var(--burgundy-muted);
+    letter-spacing: 0.4em;
+  }
+  .footer-linkedin {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--burgundy-muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(107,26,42,0.2);
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+  }
+  .footer-linkedin:hover { color: var(--burgundy); border-bottom-color: var(--burgundy); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .certs-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 30px; }
+    .hero-stat-num { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Kanji rain background -->
+<div class="kanji-bg" id="kanjiBg"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-seal">
+    <span class="hero-seal-kanji">認</span>
+  </div>
+  <p class="hero-subtitle-jp">認定証明書 ・ CERTIFICACIONES PROFESIONALES</p>
+  <h1 class="hero-name">Lenin Uzcátegui</h1>
+  <p class="hero-title">Full Stack Developer &amp; Software Engineer</p>
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <span class="hero-divider-center">✦</span>
+    <div class="hero-divider-line"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="statTotal">0</span>
+      <span class="hero-stat-label">証明書<br>Certificados</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="statPlatforms">0</span>
+      <span class="hero-stat-label">機関<br>Plataformas</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="statYears">7+</span>
+      <span class="hero-stat-label">年<br>Años</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-hint-text">探索する</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+  <!-- Filter -->
+  <div class="filter-bar" id="filterBar"></div>
+
+  <!-- Grid -->
+  <div class="certs-grid" id="certsGrid"></div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-seal">印</span>
+  <p class="footer-text">Todos los certificados son verificables en sus plataformas de origen.</p>
+  <p class="footer-jp">技術的卓越性への取り組み</p>
+  <br>
+  <a href="https://www.linkedin.com/in/lenin-uzcategui-dev/" target="_blank" class="footer-linkedin">
+    linkedin.com/in/lenin-uzcategui-dev ↗
+  </a>
+</footer>
+
+<script>
+const certifications = [
+  {
+    "titulo": "Transformación Digital con IA y Automatización - NODO G2",
+    "institucion": "Desafío Latam",
+    "fecha": "Issued Dec 2025",
+    "credentialID": "",
+    "enlaceURL": "https://drive.google.com/file/d/1apLK-d092tOcTCQHtY2695z3t0Fw9Tyg/view?usp=drive_link"
+  },
+  {
+    "titulo": "Bootcamp Profesional Development",
+    "institucion": "Digital House · MercadoLibre · Globant",
+    "fecha": "Issued Jul 2024",
+    "credentialID": "",
+    "enlaceURL": "https://www.linkedin.com/feed/update/urn:li:activity:7221280157230075904/"
+  },
+  {
+    "titulo": "Elixir e Phoenix do zero! Crie sua primeira API Phoenix.",
+    "institucion": "Udemy",
+    "fecha": "Issued Feb 2024",
+    "credentialID": "UC-bd6b4cc8-8615-4159-a8c3-6c0f9573d0e2",
+    "enlaceURL": "https://ude.my/UC-bd6b4cc8-8615-4159-a8c3-6c0f9573d0e2"
+  },
+  {
+    "titulo": "Getting Started with React Hooks",
+    "institucion": "Udemy",
+    "fecha": "Issued Jan 2024",
+    "credentialID": "UC-069ef0f7-06f3-4fed-a89d-97f9421d23cc",
+    "enlaceURL": "https://ude.my/UC-069ef0f7-06f3-4fed-a89d-97f9421d23cc"
+  },
+  {
+    "titulo": "Terraform: De principiante a certificado 2023",
+    "institucion": "Udemy",
+    "fecha": "Issued Nov 2023",
+    "credentialID": "UC-cd787643-5891-4064-8330-78ccf115812d",
+    "enlaceURL": "https://ude.my/UC-cd787643-5891-4064-8330-78ccf115812d"
+  },
+  {
+    "titulo": "Terraform: Infraestructura como Código",
+    "institucion": "Udemy",
+    "fecha": "Issued Nov 2023",
+    "credentialID": "UC-0a014dba-0b77-43b3-a5ee-756fc6eb1b86",
+    "enlaceURL": "https://ude.my/UC-0a014dba-0b77-43b3-a5ee-756fc6eb1b86"
+  },
+  {
+    "titulo": "Programming with Julia",
+    "institucion": "Udemy",
+    "fecha": "Issued Sep 2023",
+    "credentialID": "UC-f1a5284e-f1f1-47f1-b005-1b5fbba3bc3c",
+    "enlaceURL": "https://ude.my/UC-f1a5284e-f1f1-47f1-b005-1b5fbba3bc3c"
+  },
+  {
+    "titulo": "Qwik for Beginners",
+    "institucion": "Udemy",
+    "fecha": "Issued Jun 2023",
+    "credentialID": "UC-fa03ecaa-6ced-412a-8963-81bfacb8cd1e",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-fa03ecaa-6ced-412a-8963-81bfacb8cd1e/"
+  },
+  {
+    "titulo": "gRPC [Golang] Master Class: Build Modern API & Microservices",
+    "institucion": "Udemy",
+    "fecha": "Issued Apr 2023",
+    "credentialID": "UC-96beaef0-d907-472e-b5f2-f4cc9142a32e",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-96beaef0-d907-472e-b5f2-f4cc9142a32e/"
+  },
+  {
+    "titulo": "Learning Functional Javascript with Ramda",
+    "institucion": "Udemy",
+    "fecha": "Issued Feb 2023",
+    "credentialID": "UC-7182c022-74c7-4e2b-ab39-c02b5e489fb2",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-7182c022-74c7-4e2b-ab39-c02b5e489fb2/"
+  },
+  {
+    "titulo": "Advanced React For Enterprise: React for senior engineers",
+    "institucion": "Udemy",
+    "fecha": "Issued Dec 2022",
+    "credentialID": "UC-bd1f92a7-9af0-49a1-9b69-7927a7ddb578",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-bd1f92a7-9af0-49a1-9b69-7927a7ddb578/"
+  },
+  {
+    "titulo": "Certificacion HTML y CSS",
+    "institucion": "OpenBootcamp",
+    "fecha": "Issued Dec 2022",
+    "credentialID": "",
+    "enlaceURL": "https://community.open-bootcamp.com/user/leuzga/certificaciones/39334c2f-fc17-4afd-a9b9-980eb5ff8e8f"
+  },
+  {
+    "titulo": "Vue JS 3: The Composition API (Inc Script Setup, TypeScript)",
+    "institucion": "Udemy",
+    "fecha": "Issued Jul 2022",
+    "credentialID": "UC-3ea12038-df6e-467f-a753-f29d9e1f6623",
+    "enlaceURL": "https://ude.my/UC-3ea12038-df6e-467f-a753-f29d9e1f6623"
+  },
+  {
+    "titulo": "RxJs Nivel PRO",
+    "institucion": "Udemy",
+    "fecha": "Issued Jul 2022",
+    "credentialID": "UC-8d24e00d-bed7-407a-9d92-432219b23aef",
+    "enlaceURL": "https://udemy.com/certificate/UC-8d24e00d-bed7-407a-9d92-432219b23aef/"
+  },
+  {
+    "titulo": "React.js",
+    "institucion": "Coderhouse",
+    "fecha": "Issued Jul 2022",
+    "credentialID": "262589005",
+    "enlaceURL": "https://www.linkedin.com/in/lenin-uzcategui-dev/details/certifications/1762438021151/single-media-viewer?type=IMAGE&profileId=ACoAAAS8KvwBsKQcbEUYpLyIbwB06iHWexLYCdY"
+  },
+  {
+    "titulo": "Redux Saga with React: Fast-track Redux Saga intro course",
+    "institucion": "Udemy",
+    "fecha": "Issued Jul 2022",
+    "credentialID": "UC-ab126d2e-ea25-44f8-8941-11d9788c3144",
+    "enlaceURL": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-ab126d2e-ea25-44f8-8941-11d9788c3144.pdf"
+  },
+  {
+    "titulo": "Aprende Redux con React hooks y GraphQL fácilmente",
+    "institucion": "Udemy",
+    "fecha": "Issued Jul 2022",
+    "credentialID": "UC-b84f940f-df9b-487a-8c69-0ce9467ed6ba",
+    "enlaceURL": "https://globant.udemy.com/certificate/UC-b84f940f-df9b-487a-8c69-0ce9467ed6ba/"
+  },
+  {
+    "titulo": "Testing React with Jest and React Testing Library (RTL)",
+    "institucion": "Udemy",
+    "fecha": "Issued Nov 2021",
+    "credentialID": "UC-fe16a93c-e20a-48d9-ba9a-53b3fc1c9f8d",
+    "enlaceURL": "https://udemy.com/certificate/UC-fe16a93c-e20a-48d9-ba9a-53b3fc1c9f8d/"
+  },
+  {
+    "titulo": "React Styled Components Tutorial and Project Course",
+    "institucion": "Udemy",
+    "fecha": "Issued Mar 2021",
+    "credentialID": "UC-089f536d-7166-4ea2-b9d2-364268e7f21d",
+    "enlaceURL": "https://udemy.com/certificate/UC-089f536d-7166-4ea2-b9d2-364268e7f21d/"
+  },
+  {
+    "titulo": "Aprende a programar con Go (Golang)",
+    "institucion": "Udemy",
+    "fecha": "Issued Mar 2021",
+    "credentialID": "UC-61b4ebbb-8ca2-4009-9238-3b6a3f520706",
+    "enlaceURL": "https://udemy.com/certificate/UC-61b4ebbb-8ca2-4009-9238-3b6a3f520706/"
+  },
+  {
+    "titulo": "Cypress V5 — UI Automation Testing + API Testing + Frameworks",
+    "institucion": "Udemy",
+    "fecha": "",
+    "credentialID": "UC-08abc87a-5160-484b-a9fe-a167f2150e74",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-08abc87a-5160-484b-a9fe-a167f2150e74/"
+  },
+  {
+    "titulo": "Vagrant Quick Start",
+    "institucion": "Udemy",
+    "fecha": "",
+    "credentialID": "UC-U6Z1AHUQ",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-U6Z1AHUQ/"
+  },
+  {
+    "titulo": "Learn JavaScript for Web Development",
+    "institucion": "Udemy",
+    "fecha": "Issued Aug 2018",
+    "credentialID": "UC-IETAWM76",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-IETAWM76/"
+  },
+  {
+    "titulo": "Advanced CSS and Sass: Flexbox, Grid, Animations and More!",
+    "institucion": "Udemy",
+    "fecha": "Issued Jul 2018",
+    "credentialID": "UC-IZFFS210",
+    "enlaceURL": "https://i.pinimg.com/originals/27/94/92/2794925f553e551f87955593a6e59407.jpg"
+  },
+  {
+    "titulo": "Master Riot: Learn Riot.js from Scratch",
+    "institucion": "Udemy",
+    "fecha": "Issued Dec 2017",
+    "credentialID": "UC-NAW6W6U6",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-NAW6W6U6/"
+  },
+  {
+    "titulo": "Vue JS 2.0 — Mastering Web Apps",
+    "institucion": "Udemy",
+    "fecha": "Issued Dec 2017",
+    "credentialID": "UC-0CMU9AJQ",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-0CMU9AJQ/"
+  },
+  {
+    "titulo": "Flexbox desde Cero",
+    "institucion": "Udemy",
+    "fecha": "Issued Nov 2017",
+    "credentialID": "UC-Q21OP423",
+    "enlaceURL": "https://www.udemy.com/certificate/UC-Q21OP423/"
+  },
+  {
+    "titulo": "Certified Internet Web — CIW",
+    "institucion": "CIW",
+    "fecha": "",
+    "credentialID": "Certificado Nro. 283802",
+    "enlaceURL": ""
+  }
+];
+
+// Kanji pool for decorative elements
+const kanjiPool = [
+  '認','定','証','学','技','術','開','発','力','道','知','識','成','長','進',
+  '化','革','新','研','究','専','門','資','格','修','了','習','得','達','人'
+];
+
+const platformKanji = {
+  'Udemy':         '学',
+  'Desafío Latam': '革',
+  'Digital House · MercadoLibre · Globant': '力',
+  'Globant':       '力',
+  'OpenBootcamp':  '道',
+  'Coderhouse':    '技',
+  'CIW':           '証',
+};
+
+// Build kanji rain
+(function buildKanjiRain() {
+  const bg = document.getElementById('kanjiBg');
+  const cols = Math.floor(window.innerWidth / 55);
+  for (let i = 0; i < cols; i++) {
+    const col = document.createElement('div');
+    col.className = 'kanji-col';
+    col.style.left = (i * 55 + Math.random() * 20) + 'px';
+    col.style.animationDuration = (18 + Math.random() * 22) + 's';
+    col.style.animationDelay = (-Math.random() * 25) + 's';
+    col.style.fontSize = (0.9 + Math.random() * 0.8) + 'rem';
+    const count = 12 + Math.floor(Math.random() * 8);
+    col.textContent = Array.from({length: count},
+      () => kanjiPool[Math.floor(Math.random() * kanjiPool.length)]).join('\n');
+    bg.appendChild(col);
+  }
+})();
+
+// Get unique platforms
+const platforms = ['すべて', ...new Set(certifications.map(c => c.institucion))];
+
+// Animate counters
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const step = Math.ceil(target / 30);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = start + suffix;
+    if (start >= target) clearInterval(timer);
+  }, 40);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    animateCounter(document.getElementById('statTotal'), certifications.length);
+    animateCounter(document.getElementById('statPlatforms'), new Set(certifications.map(c => c.institucion)).size);
+  }, 1200);
+});
+
+// Build filter bar
+const filterBar = document.getElementById('filterBar');
+platforms.forEach((p, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = i === 0 ? 'すべて · TODOS' : p;
+  btn.dataset.platform = p;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(p === 'すべて' ? null : p);
+  });
+  filterBar.appendChild(btn);
+});
+
+// Render cards
+function renderCards(filterPlatform) {
+  const grid = document.getElementById('certsGrid');
+  grid.innerHTML = '';
+  const filtered = filterPlatform
+    ? certifications.filter(c => c.institucion === filterPlatform)
+    : certifications;
+
+  filtered.forEach((cert, i) => {
+    const kanji = platformKanji[cert.institucion] || kanjiPool[i % kanjiPool.length];
+    const card = document.createElement('div');
+    card.className = 'cert-card';
+    card.dataset.kanji = kanji;
+    card.style.animationDelay = (i * 0.06) + 's';
+
+    const linkHTML = cert.enlaceURL
+      ? `<a href="${cert.enlaceURL}" target="_blank" rel="noopener" class="cert-link">
+           Ver Certificado <span class="cert-link-arrow">→</span>
+         </a>`
+      : `<span class="cert-no-link">Certificado físico</span>`;
+
+    const idHTML = cert.credentialID
+      ? `<span class="cert-id" title="${cert.credentialID}">ID: ${cert.credentialID}</span>`
+      : '';
+
+    card.innerHTML = `
+      <div class="cert-platform">
+        <span class="cert-platform-dot"></span>
+        ${cert.institucion.toUpperCase()}
+      </div>
+      <div class="cert-title">${cert.titulo}</div>
+      <div class="cert-meta">
+        ${cert.fecha ? `<span class="cert-date">${cert.fecha}</span>` : ''}
+        ${idHTML}
+      </div>
+      <div class="cert-divider"></div>
+      ${linkHTML}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// Section header
+const main = document.querySelector('main');
+const header = document.createElement('div');
+header.className = 'section-header';
+header.innerHTML = `
+  <div class="section-kanji">証</div>
+  <div class="section-info">
+    <div class="section-label">認定証明書 ・ CERTIFICACIONES</div>
+    <div class="section-title">Trayectoria de Aprendizaje</div>
+    <div class="section-count">${certifications.length} certificados · ${new Set(certifications.map(c=>c.institucion)).size} plataformas</div>
+  </div>
+`;
+main.insertBefore(header, filterBar);
+
+renderCards(null);
+
+// Intersection Observer for card reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.style.opacity = '1';
+  });
+}, { threshold: 0.1 });
+</script>
+</body>
+</html>
